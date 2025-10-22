@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rivlz - Every Win Counts</title>
+    <style>
+        :root {
+            --primary-purple: #6B46C1;
+            --secondary-purple: #9333EA;
+            --light-purple: #A855F7;
+            --text-white: #FFFFFF;
+            --text-light: rgba(255, 255, 255, 0.9);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #6B46C1 0%, #9333EA 50%, #A855F7 100%);
+            min-height: 100vh;
+            color: var(--text-white);
+            overflow-x: hidden;
+        }
+
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .background-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('./assets/bg.svg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.8;
+            z-index: 1;
+        }
+
+        .background-logo-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('./assets/bg-logo.svg');
+            background-repeat: no-repeat;
+            background-position: center bottom;
+            background-size: contain;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 3rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo {
+            height: 60px;
+            width: auto;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .social-icon {
+            width: 32px;
+            height: 32px;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            cursor: pointer;
+        }
+
+        .social-icon:hover {
+            transform: scale(1.1);
+            opacity: 0.8;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem 3rem 30vh 3rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 8vw, 8rem);
+            font-weight: 900;
+            line-height: 0.9;
+            margin-bottom: 2rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            font-weight: 400;
+            line-height: 1.6;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            color: var(--text-light);
+        }
+
+        .coming-soon {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-white);
+        }
+
+        .mobile-social {
+            display: none;
+            justify-content: center;
+            gap: 2rem;
+            padding: 2rem 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 1.5rem 2rem;
+            }
+
+            .header .social-icons {
+                display: none;
+            }
+
+            .mobile-social {
+                display: flex;
+            }
+
+            .main-content {
+                padding: 1rem 2rem 20vh 2rem;
+                justify-content: flex-start;
+                padding-top: 4rem;
+            }
+
+            .hero-title {
+                font-size: clamp(2.5rem, 12vw, 4rem);
+                margin-bottom: 1.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: clamp(1rem, 4vw, 1.2rem);
+                margin-bottom: 2rem;
+                padding: 0 1rem;
+            }
+
+            .logo {
+                height: 50px;
+            }
+
+            .social-icon {
+                width: 28px;
+                height: 28px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: 1rem 1.5rem;
+            }
+
+            .main-content {
+                padding: 0.5rem 1.5rem 15vh 1.5rem;
+                padding-top: 3rem;
+            }
+
+            .hero-title {
+                font-size: clamp(2rem, 15vw, 3.5rem);
+            }
+
+            .hero-subtitle {
+                padding: 0;
+            }
+
+            .background-logo-overlay {
+                display: none;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .header {
+                padding: 3rem 4rem;
+            }
+
+            .main-content {
+                padding: 2rem 4rem 30vh 4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="background-overlay"></div>
+        <div class="background-logo-overlay"></div>
+        
+        <header class="header">
+            <img src="./assets/logo.svg" alt="Rivlz" class="logo">
+            <div class="social-icons">
+                <img src="./assets/instagram.svg" alt="Instagram" class="social-icon">
+                <img src="./assets/facebook.svg" alt="Facebook" class="social-icon">
+                <img src="./assets/tiktok.svg" alt="TikTok" class="social-icon">
+            </div>
+        </header>
+
+        <main class="main-content">
+            <h1 class="hero-title">EVERY WIN<br>COUNTS.</h1>
+            <p class="hero-subtitle">
+                Rivlz is a fun and competitive app that lets you track and share your rivalries across any game, sport, or challenge.
+            </p>
+            <div class="coming-soon">COMING 2026</div>
+        </main>
+
+        <div class="mobile-social">
+            <img src="./assets/instagram.svg" alt="Instagram" class="social-icon">
+            <img src="./assets/facebook.svg" alt="Facebook" class="social-icon">
+            <img src="./assets/tiktok.svg" alt="TikTok" class="social-icon">
+        </div>
+    </div>
+</body>
+</html>
